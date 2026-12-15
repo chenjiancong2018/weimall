@@ -4,7 +4,7 @@ import {ok,fail} from './middleware.js';
 import {createHash} from 'node:crypto';
 
 const customers=`SELECT u.id,COUNT(o.id) purchases FROM users u LEFT JOIN orders o ON o.user_id=u.id
-  AND o.status IN ('paid','shipping','comment','done','aftersale') WHERE u.username!='test' GROUP BY u.id`;
+  AND o.status IN ('paid','shipping','comment','done','aftersale') WHERE u.disabled=0 AND u.username!='test' GROUP BY u.id`;
 const groups={first:'purchases=0',once:'purchases=1',repeat:'purchases>=2'};
 function preview({segment,template_id}){
   if(!Object.hasOwn(groups,segment)||!Number.isSafeInteger(template_id))return null;

@@ -271,6 +271,8 @@ export function initSchema() {
     FOREIGN KEY (user_id) REFERENCES users(id)
   )`);
 
+  if(!all('PRAGMA table_info(users)').some(c=>c.name==='disabled'))
+    run('ALTER TABLE users ADD COLUMN disabled INTEGER NOT NULL DEFAULT 0');
   initInbox();
   initDeals();
   run(`CREATE TABLE IF NOT EXISTS coupon_batches(id INTEGER PRIMARY KEY,admin_id INTEGER,segment TEXT,

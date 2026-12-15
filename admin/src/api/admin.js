@@ -71,3 +71,8 @@ export const audienceApi={
   preview:data=>request.post('/audience/preview',data),
   send:data=>request.post('/audience/send',data)
 };
+export const customersApi={
+  list:params=>request.get('/users',{params}),
+  history:id=>request.get('/users/'+id+'/history'),
+  toggle:(id,disabled)=>request.put('/users/'+id,{disabled})
+};

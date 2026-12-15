@@ -63,6 +63,7 @@
             <el-icon><picture /></el-icon>
             <span>首页装修与广告</span>
           </el-menu-item>
+          <el-menu-item index="/users">用户管理</el-menu-item>
           <el-menu-item index="/profile">
             <el-icon><user /></el-icon>
             <span>个人中心</span>

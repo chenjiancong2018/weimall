@@ -55,7 +55,7 @@ r.post('/auth/login', (req, res) => {
   const { username, password } = req.body || {};
   if (!username || !password) return fail(res, '用户名和密码不能为空');
   const u = get('SELECT * FROM users WHERE username = ?', username);
-  if (!u || u.username === 'test' || !bcrypt.compareSync(String(password), u.password_hash)) {
+  if (!u || u.disabled || u.username === 'test' || !bcrypt.compareSync(String(password), u.password_hash)) {
     return fail(res, '用户名或密码错误');
   }
   const token = sign({ id: u.id, username: u.username, type: 'user', version: u.session_version });

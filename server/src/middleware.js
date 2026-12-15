@@ -46,8 +46,8 @@ export function verifySession(token, role) {
   const payload = jwt.verify(token, JWT_SECRET);
   if (payload.type !== role) throw new Error('账号类型不匹配');
   const table = role === 'admin' ? 'admins' : 'users';
-  const account = get(`SELECT username, session_version FROM ${table} WHERE id = ?`, payload.id);
-  if (!account || (role === 'user' && account.username === 'test') ||
+  const account = get(`SELECT username, session_version ${role==="user"?",disabled":""} FROM ${table} WHERE id = ?`, payload.id);
+  if (!account || account.disabled || (role === 'user' && account.username === 'test') ||
       (payload.version ?? 0) !== account.session_version) {
     throw new Error('登录已失效');
   }

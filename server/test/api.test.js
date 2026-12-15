@@ -815,3 +815,17 @@ test('人群发券预览过期阻断、防重复、站内通知和成交渠道�
   assert.equal(report.channels.reduce((sum,c)=>sum+c.revenue,0),report.amount);
   assert.equal(report.channels.reduce((sum,c)=>sum+c.orders,0),report.orders);
 });
+test('用户搜索、禁用和恢复后旧会话失效',async()=>{
+ const {token,user}=await shopper('status_demo'),t=await manager();
+ const path='/api/admin/users';
+ const rows=(await req('GET',path+'?keyword=status_demo',null,t)).json.data.list;
+ assert.equal(rows.length,1);
+ assert.ok(!('password_hash' in rows[0]));
+ const toggle=disabled=>req('PUT',path+'/'+user.id,{disabled},t);
+ assert.equal((await toggle(true)).json.code,0);
+ const login=()=>req('POST','/api/auth/login',{username:'status_demo',password:'localShop8'});
+ assert.notEqual((await login()).json.code,0);
+ await toggle(false);
+ assert.equal((await req('GET','/api/me/profile',null,token)).status,401);
+ assert.equal((await login()).json.code,0);
+});

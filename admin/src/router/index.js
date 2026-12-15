@@ -57,6 +57,9 @@ const routes = [
         meta: { title: '首页装修与广告' },
       },
       {
+        path:'users',component:()=>import('../views/Customers.vue'),meta:{title:'用户管理'}
+      },
+      {
         path: 'profile',
         name: 'profile',
         component: () => import('../views/Profile.vue'),

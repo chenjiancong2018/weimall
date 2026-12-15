@@ -1,3 +1,4 @@
+import {customers} from '../customers.js';
 import {audienceRoutes} from '../audience.js';
 import {dealAdmin,orderDeal} from '../deals.js';
 import {tracking,ship,updateTracking} from '../delivery.js';
@@ -59,6 +60,7 @@ r.post('/login', (req, res) => {
 
 // 以下需管理员登录
 r.use(authGuard('admin'));
+customers(r);
 dealAdmin(r);
 audienceRoutes(r);
 
