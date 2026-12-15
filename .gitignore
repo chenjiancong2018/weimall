@@ -1,0 +1,41 @@
+# 依赖与构建产物
+node_modules/
+dist/
+dist-deploy/
+.tmp/
+.tmpbuild/
+assets/
+
+# 运行期日志
+*.log
+.server*.log
+.admin*.log
+.web*.log
+
+# 数据库（含演示数据与密码哈希，不入库）
+server/data/*.db
+server/data/*.db-journal
+server/data/*.db-wal
+server/data/*.db-shm
+
+# 环境变量（含 JWT_SECRET，不入库）
+deploy/weimall.env
+.env
+.env.*
+
+# 用户上传的图片：保留演示图片，忽略运行期上传
+server/uploads/*
+!server/uploads/demo/
+
+# 桌面/编辑器杂项
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# 临时脚本（根目录下的调试脚本）
+_*.py
+_*.js
+_*.ps1
+_*.html

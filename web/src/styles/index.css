@@ -1,0 +1,156 @@
+:root {
+  --primary: #ff8000;
+  --primary-deep: #ff6a00;
+  --danger: #ee0a24;
+  --text-main: #323233;
+  --text-sub: #969799;
+  --price: #ff5000;
+  --bg: #f7f8fa;
+  --card-bg: #ffffff;
+  --border: #f2f3f5;
+  --shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+/* 深色模式变量（挂在 <html data-theme="dark"> 上） */
+:root[data-theme='dark'] {
+  --text-main: #f0f1f3;
+  --text-sub: #9ba0a8;
+  --bg: #14151a;
+  --card-bg: #1f2128;
+  --border: #2c2e36;
+  --shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  /* 品牌色与价格色深色下微调亮度，保证对比度 */
+  --primary: #ff8f1f;
+  --primary-deep: #ff7a00;
+  --price: #ff7a3d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+/* 页面主体，底部预留 tabbar 高度 */
+.page {
+  padding-bottom: 60px;
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+/* 价格 */
+.price {
+  color: var(--price);
+  font-weight: 600;
+}
+.price-symbol {
+  font-size: 12px;
+}
+.price-original {
+  color: var(--text-sub);
+  text-decoration: line-through;
+  font-weight: 400;
+}
+
+/* 通用空态容器 */
+.empty-wrap {
+  padding: 40px 0;
+}
+
+/* 卡片通用 */
+.card {
+  background: var(--card-bg);
+  border-radius: 8px;
+  margin: 8px;
+  padding: 12px;
+  box-shadow: var(--shadow);
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  padding: 14px 12px 6px;
+  color: var(--text-main);
+}
+
+/* 两列商品卡片：参考图为无缝拼接（1px 灰线），白底无圆角 */
+.goods-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  background: #eceded;
+}
+.goods-card {
+  width: calc(50% - 1px);
+  background: var(--card-bg);
+  overflow: hidden;
+}
+.goods-card img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+.goods-card .info {
+  padding: 11px 8px 14px;
+  text-align: center;
+}
+.goods-card .name {
+  font-size: 15px;
+  line-height: 21px;
+  color: #2a2f36;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 单行省略 */
+.ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 桌面浏览器（宽屏）下按手机宽度居中展示，避免移动端布局被拉宽；
+   375px 等移动视口下不生效，界面与参考图一致 */
+@media (min-width: 760px) {
+  body {
+    background: #e9ebef;
+  }
+  #app {
+    max-width: 480px;
+    margin: 0 auto;
+    background: var(--bg);
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.08);
+  }
+  /* 固定定位的 tabbar / 顶栏 / 底部操作栏跟随中间列：
+     这些元素在各自（scoped）样式里已写 left:0; right:0，
+     这里只加宽度 + 左右 margin auto 实现居中，避免被 scoped 选择器覆盖 */
+  .van-tabbar--fixed,
+  .van-nav-bar--fixed,
+  .van-submit-bar,
+  .settle-bar,
+  .action-bar,
+  .footer-btn {
+    right: 0;
+    width: 480px;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

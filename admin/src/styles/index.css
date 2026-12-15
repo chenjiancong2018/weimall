@@ -1,0 +1,60 @@
+/* 微商城后台管理系统 全局样式 */
+:root {
+  /* 后台主色：蓝色渐变 */
+  --admin-blue-start: #1890ff;
+  --admin-blue-end: #00c6fb;
+  --admin-primary: #1890ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+  background-color: #e8edf2;
+  color: #333;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 页面内容通用卡片：参考图为直角 + 1px 细边框 + 极淡外发光 */
+.page-card {
+  background: #fff;
+  border: 1px solid #e4e7ed;
+  border-radius: 0;
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.04);
+}
+
+/* 内容区头部标题 */
+.page-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 16px;
+  color: #1f2d3d;
+}
+
+/* 图片占位/缩略图 */
+.thumb {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #f5f7fa;
+}
+
+/* 空状态居中 */
+.center-empty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

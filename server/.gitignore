@@ -1,0 +1,9 @@
+node_modules/
+data/
+*.log
+.env
+
+# 运行期上传的图片不入库，但保留演示图片（断网演示用）
+uploads/*
+!uploads/demo
+!uploads/demo/**

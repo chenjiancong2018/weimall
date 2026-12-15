@@ -1,0 +1,25 @@
+{
+  "name": "weimall-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "微商城接口服务：Node.js + Express + SQLite + JWT + bcrypt",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "reset": "node scripts/reset.js",
+    "demo:offline": "node scripts/fetch-demo-images.js",
+    "check": "node scripts/preflight.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.1"
+  }
+}
