@@ -18,7 +18,7 @@ async function load(append=false){
 }
 async function read(m){
   if(!m?.seen){
-    await inboxApi.read(m?.id || 'all');
+    try{await inboxApi.read(m?.id || 'all')}catch{return}
     if(m)m.seen=1;
     else rows.value.forEach(r=>r.seen=1);
     syncUnread();

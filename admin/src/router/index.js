@@ -100,7 +100,11 @@ router.beforeEach(async (to, from, next) => {
     const {pages}=await useAdminStore().fetchProfile();
     if(!pages.includes(to.path.slice(1)))return next('/'+pages[0]);
     next();
-  }catch{next(false)}
+  }catch{
+    tokenStore.clear();
+    useAdminStore().clear();
+    next('/login');
+  }
 });
 
 export default router;

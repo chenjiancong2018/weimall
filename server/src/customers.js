@@ -4,7 +4,7 @@ import {ok,fail} from './middleware.js';
 export function customers(r){
   r.get('/users',(req,res)=>{
     const keyword=String(req.query.keyword||'').trim();
-    const page=Math.max(1,Math.floor(Number(req.query.page)||1));
+    const page=Math.min(1000000,Math.max(1,Math.floor(Number(req.query.page)||1)));
     const where="u.username!='test' AND instr(lower(u.username),lower(?))>0";
     const total=get('SELECT count(*) n FROM users u WHERE '+where,keyword).n;
     const list=all(`SELECT u.id,u.username,u.disabled,u.points,COUNT(o.id) orders,

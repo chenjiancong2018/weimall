@@ -83,7 +83,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted } from 'vue';
+import { computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { ElMessageBox, ElMessage } from 'element-plus';
 import {
@@ -108,10 +108,6 @@ const adminStore = useAdminStore();
 const activeMenu = computed(() => route.path);
 const avatarUrl = computed(() => fullImageUrl(adminStore.avatar));
 
-onMounted(() => {
-  // 拉取管理员信息用于顶栏显示
-  adminStore.fetchProfile().catch(() => {});
-});
 
 function handleCommand(cmd) {
   if (cmd === 'profile') {

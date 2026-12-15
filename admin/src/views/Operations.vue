@@ -1,4 +1,6 @@
 <script setup>
+import {useAdminStore} from '../store/admin';
+const adminStore=useAdminStore();
 import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue';
 import { onBeforeRouteLeave, useRouter } from 'vue-router';
 import * as echarts from 'echarts/core';
@@ -125,7 +127,7 @@ onBeforeUnmount(() => {
         <small>期内成交至少两笔视为复购。活动叠券归入全店活动，跨来源买家不重复计入总人数。</small>
       </section>
       <section class="panel">
-        <header><h3>{{ days === 1 ? '分时成交趋势' : '每日成交趋势' }}</h3><el-button link type="primary" @click="orders">查看成交订单 →</el-button></header>
+        <header><h3>{{ days === 1 ? '分时成交趋势' : '每日成交趋势' }}</h3><el-button v-if="adminStore.admin?.pages?.includes('orders')" link type="primary" @click="orders">查看成交订单 →</el-button></header>
         <div ref="chartEl" class="chart"></div>
         <small>按下单时间统计优惠后金额，排除待付款、待成团、已取消和已退款订单。售后审核中仍计入成交。</small>
       </section>

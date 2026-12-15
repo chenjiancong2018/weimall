@@ -4,7 +4,7 @@ import {ElMessageBox} from 'element-plus'
 import {customersApi} from '../api/admin'
 const keyword=ref(''),page=ref(1),data=ref({list:[],total:0}),orders=ref([]),visible=ref(false),name=ref('')
 const money=n=>'¥'+(n/100).toFixed(2)
-const labels={pending:'待付款',grouping:'待成团',paid:'待发货',shipping:'待收货',comment:'待评价',done:'完成',canceled:'取消',refunded:'退款',aftersale:'售后'}
+import {statusMap as labels} from '../orderLabels';
 let version=0
 async function load(p=1){
   const id=++version
