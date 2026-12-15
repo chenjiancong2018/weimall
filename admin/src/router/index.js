@@ -1,5 +1,6 @@
 // 路由配置 + 登录守卫
 import { createRouter, createWebHistory } from 'vue-router';
+import {useAdminStore} from '../store/admin';
 import { tokenStore } from '../api/request';
 
 const routes = [
@@ -57,6 +58,9 @@ const routes = [
         meta: { title: '首页装修与广告' },
       },
       {
+        path:'staff',component:()=>import('../views/Staff.vue'),meta:{title:'角色权限'}
+      },
+      {
         path:'users',component:()=>import('../views/Customers.vue'),meta:{title:'用户管理'}
       },
       {
@@ -79,7 +83,7 @@ const router = createRouter({
 });
 
 // 路由守卫：未登录访问非登录页跳转 /login
-router.beforeEach((to, from, next) => {
+router.beforeEach(async (to, from, next) => {
   document.title = to.meta?.title
     ? `${to.meta.title} - 微商城后台管理系统`
     : '微商城后台管理系统';
@@ -92,7 +96,11 @@ router.beforeEach((to, from, next) => {
   if (!token) {
     return next('/login');
   }
-  next();
+  try{
+    const {pages}=await useAdminStore().fetchProfile();
+    if(!pages.includes(to.path.slice(1)))return next('/'+pages[0]);
+    next();
+  }catch{next(false)}
 });
 
 export default router;

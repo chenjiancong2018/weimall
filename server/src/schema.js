@@ -273,6 +273,8 @@ export function initSchema() {
 
   if(!all('PRAGMA table_info(users)').some(c=>c.name==='disabled'))
     run('ALTER TABLE users ADD COLUMN disabled INTEGER NOT NULL DEFAULT 0');
+  if(!all('PRAGMA table_info(admins)').some(c=>c.name==='role'))
+    run("ALTER TABLE admins ADD COLUMN role TEXT NOT NULL DEFAULT 'owner'");
   initInbox();
   initDeals();
   run(`CREATE TABLE IF NOT EXISTS coupon_batches(id INTEGER PRIMARY KEY,admin_id INTEGER,segment TEXT,

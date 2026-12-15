@@ -829,3 +829,19 @@ test('用户搜索、禁用和恢复后旧会话失效',async()=>{
  assert.equal((await req('GET','/api/me/profile',null,token)).status,401);
  assert.equal((await login()).json.code,0);
 });
+test('角色接口白名单、禁止越权、换岗和停用',async()=>{
+ const t=await manager(),data={username:'agent',password:'operator8',role:'support'};
+ const api=(method,path,body,token=t)=>req(method,'/api/admin/'+path,body,token);
+ assert.equal((await api('POST','staff',data)).json.code,0);
+ const login=()=>api('POST','login',data);
+ const {token,admin}= (await login()).json.data;
+ assert.equal((await api('GET','orders',null,token)).status,200);
+ for(const path of ['staff','users','goods','audience'])assert.equal((await api('GET',path,null,token)).status,403);
+ await api('PUT','staff/'+admin.id,{role:'operator'});
+ assert.equal((await api('GET','profile',null,token)).status,401);
+ const op=(await login()).json.data.token;
+ assert.equal((await api('GET','orders',null,op)).status,403);
+ assert.equal((await api('GET','goods',null,op)).status,200);
+ await api('PUT','staff/'+admin.id,{role:'blocked'});
+ assert.notEqual((await login()).json.code,0);
+});

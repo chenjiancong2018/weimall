@@ -76,3 +76,8 @@ export const customersApi={
   history:id=>request.get('/users/'+id+'/history'),
   toggle:(id,disabled)=>request.put('/users/'+id,{disabled})
 };
+export const staffApi={
+ list:()=>request.get('/staff'),
+ add:data=>request.post('/staff',data),
+ change:(id,role)=>request.put('/staff/'+id,{role})
+};

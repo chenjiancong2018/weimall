@@ -1,3 +1,4 @@
+import {permissions} from '../roles.js';
 import {customers} from '../customers.js';
 import {audienceRoutes} from '../audience.js';
 import {dealAdmin,orderDeal} from '../deals.js';
@@ -51,7 +52,7 @@ r.post('/login', (req, res) => {
   const { username, password } = req.body || {};
   if (!username || !password) return fail(res, '请输入用户名和密码');
   const a = get('SELECT * FROM admins WHERE username = ?', username);
-  if (!a || !bcrypt.compareSync(String(password), a.password_hash)) {
+  if (!a || a.role==='blocked' || !bcrypt.compareSync(String(password), a.password_hash)) {
     return fail(res, '用户名或密码错误');
   }
   const token = sign({ id: a.id, username: a.username, type: 'admin', version: a.session_version });
@@ -60,14 +61,15 @@ r.post('/login', (req, res) => {
 
 // 以下需管理员登录
 r.use(authGuard('admin'));
+permissions(r);
 customers(r);
 dealAdmin(r);
 audienceRoutes(r);
 
 // 个人中心
 r.get('/profile', (req, res) => {
-  const a = get('SELECT id, username, avatar FROM admins WHERE id = ?', req.auth.id);
-  return ok(res, a);
+  const a = get('SELECT id, username, avatar, role FROM admins WHERE id = ?', req.auth.id);
+  return ok(res, {...a,pages:req.pages});
 });
 r.put('/profile', (req, res, next) => req.body?.password ? limitLogin(req, res, next) : next(), (req, res) => {
   const { username, password, currentPassword } = req.body || {};

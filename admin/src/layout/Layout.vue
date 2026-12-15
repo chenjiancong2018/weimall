@@ -11,7 +11,7 @@
             <el-avatar :size="34" :src="avatarUrl" class="header-avatar">
               {{ avatarUrl ? '' : (adminStore.username || '管').slice(0, 1) }}
             </el-avatar>
-            <span class="header-username">{{ adminStore.username }}</span>
+            <span class="header-username">{{ {owner:'超级管理员',support:'客服',operator:'运营'}[adminStore.admin?.role] }} · {{ adminStore.username }}</span>
             <el-icon class="header-caret"><arrow-down /></el-icon>
           </span>
           <template #dropdown>
@@ -35,35 +35,36 @@
           active-text-color="#fff"
           class="layout-menu"
         >
-          <el-menu-item index="/home">
+          <el-menu-item v-if="adminStore.admin?.pages?.includes('home')" index="/home" >
             <el-icon><home-filled /></el-icon>
             <span>首页</span>
           </el-menu-item>
-          <el-menu-item index="/operations">
+          <el-menu-item v-if="adminStore.admin?.pages?.includes('operations')" index="/operations" >
             <el-icon><trend-charts /></el-icon>
             <span>经营分析</span>
           </el-menu-item>
-          <el-menu-item index="/categories">
+          <el-menu-item v-if="adminStore.admin?.pages?.includes('categories')" index="/categories" >
             <el-icon><menu /></el-icon>
             <span>分类管理</span>
           </el-menu-item>
-          <el-menu-item index="/goods">
+          <el-menu-item v-if="adminStore.admin?.pages?.includes('goods')" index="/goods" >
             <el-icon><goods /></el-icon>
             <span>商品管理</span>
           </el-menu-item>
-          <el-menu-item index="/orders">
+          <el-menu-item v-if="adminStore.admin?.pages?.includes('orders')" index="/orders" >
             <el-icon><list /></el-icon>
             <span>订单管理</span>
           </el-menu-item>
-          <el-menu-item index="/marketing">
+          <el-menu-item v-if="adminStore.admin?.pages?.includes('marketing')" index="/marketing" >
             <el-icon><ticket /></el-icon>
             <span>营销活动</span>
           </el-menu-item>
-          <el-menu-item index="/banners">
+          <el-menu-item v-if="adminStore.admin?.pages?.includes('banners')" index="/banners" >
             <el-icon><picture /></el-icon>
             <span>首页装修与广告</span>
           </el-menu-item>
-          <el-menu-item index="/users">用户管理</el-menu-item>
+          <el-menu-item v-if="adminStore.admin?.pages?.includes('users')" index="/users" >用户管理</el-menu-item>
+          <el-menu-item v-if="adminStore.admin?.pages?.includes('staff')" index="/staff" >角色权限</el-menu-item>
           <el-menu-item index="/profile">
             <el-icon><user /></el-icon>
             <span>个人中心</span>
