@@ -13,7 +13,7 @@
     "reset": "node scripts/reset.js",
     "demo:offline": "node scripts/fetch-demo-images.js",
     "check": "node scripts/preflight.js",
-    "test": "node --test test/"
+    "test": "node --test"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
